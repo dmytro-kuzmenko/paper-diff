@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 
 import pymupdf
+from git_fixture import make_repo
 
 from paper_diff.diff_engine import compute_pdf_diff, extract, list_versions, snapshot, text_changes
-from git_fixture import make_repo
 
 
 def tokens(pages):

@@ -2,14 +2,14 @@
 
 import argparse
 import base64
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-from pathlib import Path
 import re
 import tempfile
 import threading
-from urllib.parse import urlsplit, parse_qs
 import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from .diff_engine import build_latexdiff_pdf, compile_version, compute_pdf_diff, list_versions
 
@@ -23,7 +23,7 @@ DEMO = {f"demo:v{i}": EXAMPLES / f"sample_v{i}.pdf" for i in (1, 2)}
 def pdf_files(opts):
     files = {}
     if opts.pdfs:
-        files.update(zip(("pair:pre", "pair:post"), opts.pdfs))
+        files.update(zip(("pair:pre", "pair:post"), opts.pdfs, strict=True))
     elif opts.pdf_dir:
 
         def natural_key(path):

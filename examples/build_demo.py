@@ -16,6 +16,7 @@ def chart(page, revised):
         zip(
             ["Open hall", "Doorway", "Corner", "Loading bay"],
             [18, 32, 41, 28] if revised else [18, 27, 34, 24],
+            strict=True,
         )
     ):
         y = 95 + 29 * i
@@ -121,7 +122,7 @@ def build(version):
                         lines.append(line)
                         line = ""
                     line = (line + " " + word).strip()
-                for line in lines + [line]:
+                for text_line in [*lines, line]:
                     if y > ((635 if number == 1 else 605) if x == 43 else 750) - (
                         22 if heading else 0
                     ):
@@ -130,7 +131,7 @@ def build(version):
                         x, y = 320, 154 if number == 1 else 256
                     page.insert_text(
                         (x, y),
-                        line,
+                        text_line,
                         fontname="tibo" if heading else "tiro",
                         fontsize=13 if heading else 12,
                         color=WINE if heading else INK,

@@ -5,7 +5,6 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -13,6 +12,7 @@ import tarfile
 import tempfile
 import unicodedata
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import pymupdf
 from PIL import Image, ImageChops
@@ -222,7 +222,7 @@ def normalized(rect, page):
     box = pymupdf.Rect(rect) * page.rotation_matrix
     return [
         round(max(0, min(1, v / dim)), 6)
-        for v, dim in zip(box, (page.rect.width, page.rect.height) * 2)
+        for v, dim in zip(box, (page.rect.width, page.rect.height) * 2, strict=True)
     ]
 
 
@@ -290,7 +290,7 @@ def floating_blocks(page):
     width = (page.rect * page.derotation_matrix).width
     labels = {}
     tables = []
-    for x, y, u, v, text, num, *_ in blocks:
+    for x, y, u, _v, text, num, *_ in blocks:
         caption = re.match(r"^Fig(?:ure)?\.?\s*(\d+)\.", text, re.I)
         if caption:
             labels[num] = "caption" + caption[1]
@@ -311,7 +311,7 @@ def floating_blocks(page):
             )
             lines = [r.y1 for r in rules if r.x0 < center < r.x1 and top < r.y1 < stop]
             if len(lines) >= 2:
-                for x, y, u, v, _, num, *_ in blocks:
+                for x, y, u, _v, _, num, *_ in blocks:
                     if top - 1 <= y < max(lines) and abs((x + u) / 2 - center) < width * 0.21:
                         labels[num] = label
     return labels
@@ -433,7 +433,7 @@ def figure_changes(cache, pre, post, old, new):
         with pymupdf.open(cache / "renders" / side["hash"] / "source.pdf") as doc:
             page = doc[fig["page"]]
             dims = (page.rect.width, page.rect.height) * 2
-            r = pymupdf.Rect(*(v * d for v, d in zip(fig["box"], dims)))
+            r = pymupdf.Rect(*(v * d for v, d in zip(fig["box"], dims, strict=True)))
             sx, sy = 960 / r.width, 480 / r.height
             matrix = pymupdf.Matrix(sx, 0, 0, sy, -r.x0 * sx, -r.y0 * sy)
             pix = page.get_pixmap(matrix=matrix, clip=r)

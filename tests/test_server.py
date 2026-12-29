@@ -1,16 +1,17 @@
 import base64
-from contextlib import contextmanager
-from http.server import ThreadingHTTPServer
 import json
-from pathlib import Path
 import tempfile
 import threading
 import unittest
+from contextlib import contextmanager
+from http.server import ThreadingHTTPServer
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from paper_diff.server import Viewer, parse_args
 from git_fixture import make_repo
+
+from paper_diff.server import Viewer, parse_args
 
 SAMPLES = [Path(__file__).resolve().parents[1] / "examples" / f"sample_v{i}.pdf" for i in (1, 2)]
 
@@ -47,7 +48,7 @@ class ServerTests(unittest.TestCase):
             self.assertTrue(info["demo_available"])
             body = {
                 key: base64.b64encode(path.read_bytes()).decode()
-                for key, path in zip(("pre_b64", "post_b64"), SAMPLES)
+                for key, path in zip(("pre_b64", "post_b64"), SAMPLES, strict=True)
             }
             result = get(
                 Request(

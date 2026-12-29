@@ -31,3 +31,9 @@ paper_diff = ["web/*"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/build_demo.py" = ["E501"]
