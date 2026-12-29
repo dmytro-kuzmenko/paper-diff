@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-diff"
+version = "0.1.0"
+description = "Compare PDF drafts and Git revisions of LaTeX papers in a local browser."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyMuPDF>=1.24.3", "Pillow>=10.0"]
+license = { text = "MIT" }
+authors = [{ name = "Dmytro Kuzmenko" }]
+
+[project.urls]
+Repository = "https://github.com/dmytro-kuzmenko/paper-diff"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+paper-diff = "paper_diff.server:main"
+
+[tool.setuptools]
+packages = ["paper_diff", "paper_diff.examples"]
+package-dir = { paper_diff = "src/paper_diff", "paper_diff.examples" = "examples" }
+
+[tool.setuptools.package-data]
+paper_diff = ["web/*"]
+"paper_diff.examples" = ["sample_*.pdf"]
+
+[tool.ruff]
+line-length = 100

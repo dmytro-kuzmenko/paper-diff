@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paper-diff</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body class="landing">
+<header>
+<div class="top">
+<div class="brand"><svg viewBox="0 0 32 34" width="32" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 6H2v26h21v-4"/><path fill="currentColor" d="M7 1h16l7 7v19H7z"/><path stroke="var(--bar)" d="M12 11h13m-13 5h10m-10 5h7M22 1v8h8"/></svg>paper-diff</div>
+<label class="version"><b>Pre</b><span class="filename"></span><select id="pre" aria-label="Pre version"></select></label>
+<button id="swap" class="icon" title="Swap versions" data-icon="swap"></button>
+<label class="version"><b>Post</b><span class="filename"></span><select id="post" aria-label="Post version"></select></label>
+<button id="refresh" hidden data-icon="refresh" title="Refresh Git">Refresh Git</button>
+<button id="upload" class="primary" data-icon="upload">Upload 2 PDFs</button>
+<button id="theme" class="icon" title="Switch to Espresso" data-icon="moon"></button>
+</div>
+<div class="tools">
+<button id="collapse" data-icon="panel" title="Toggle sidebar · J / K to navigate changes">Changes</button>
+<div class="segment" id="views"><button data-mode="post">Post + Overlay</button><button data-mode="both">Side-by-Side</button><button data-mode="pre">Pre + Overlay</button></div>
+<div class="opacity"><label><input type="checkbox" checked id="overlay"> Diff</label><input type="range" min="0" max="100" value="100" id="opacity" aria-label="Overlay opacity"></div>
+<label class="callout-toggle" title="Show changes in the page margins"><input type="checkbox" checked id="callouts"> Callouts</label>
+<button id="highlight" data-icon="pen" aria-pressed="false" title="Select text or drag from blank space to mark an area">Highlight</button>
+<button id="redline" hidden data-icon="external">Redline PDF</button>
+<div class="zoom"><button id="minus" title="Zoom out">−</button><button id="scale" title="Reset zoom">100%</button><button id="plus" title="Zoom in">+</button></div>
+</div>
+</header>
+<main>
+<aside>
+<section><div class="heading"><h2>Changes</h2><button id="export" data-icon="download">Export Notes</button></div>
+<div id="filters"></div></section>
+<div id="list"></div>
+</aside>
+<div id="viewer"></div>
+<div id="status" role="status">Loading…</div>
+</main>
+<div id="popover" hidden></div>
+<button id="chip" hidden class="primary" data-icon="pen">Highlight</button>
+<dialog id="picker">
+<form id="files"><div class="heading"><h2>Compare PDFs</h2><button type="button" class="close" title="Close">×</button></div>
+<p>Drop a paper in each box or click to choose a file.</p>
+<div class="zones">
+<label class="drop">Pre · earlier PDF<input id="first" type="file" accept="application/pdf,.pdf" required><span>Choose PDF</span></label>
+<label class="drop">Post · later PDF<input id="second" type="file" accept="application/pdf,.pdf" required><span>Choose PDF</span></label>
+</div>
+<button class="primary">Compare PDFs</button>
+<button type="button" id="demo" hidden>Try Demo Paper</button>
+<small>Both files stay on this computer.</small>
+</form>
+</dialog>
+</body></html>
